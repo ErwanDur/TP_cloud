@@ -17,6 +17,9 @@ jobs:
         run: |
           docker run --rm \
             -v ${{ github.workspace }}:/repo \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/repo \
             ghcr.io/betterleaks/betterleaks:latest \
             git /repo
 
